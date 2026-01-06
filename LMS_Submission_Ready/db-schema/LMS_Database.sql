@@ -1,0 +1,30 @@
+CREATE DATABASE LMS_DB;
+GO
+USE LMS_DB;
+
+CREATE TABLE Roles(
+ RoleId INT IDENTITY PRIMARY KEY,
+ RoleName VARCHAR(50) UNIQUE
+);
+
+CREATE TABLE Users(
+ UserId INT IDENTITY PRIMARY KEY,
+ FullName VARCHAR(100),
+ Email VARCHAR(100),
+ PasswordHash VARCHAR(255),
+ RoleId INT FOREIGN KEY REFERENCES Roles(RoleId)
+);
+
+CREATE TABLE Courses(
+ CourseId INT IDENTITY PRIMARY KEY,
+ Title VARCHAR(150),
+ InstructorId INT,
+ IsPublished BIT
+);
+
+CREATE TABLE Enrollments(
+ EnrollmentId INT IDENTITY PRIMARY KEY,
+ StudentId INT,
+ CourseId INT,
+ IsApproved BIT
+);
